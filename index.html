@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diba 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(circle at center, #ffdde1, #ee9ca7);
+    text-align: center;
+    color: white;
+}
+
+/* Herz Hintergrund */
+.heart-bg {
+    position: fixed;
+    font-size: 20px;
+    color: rgba(255,255,255,0.3);
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    top: 45%;
+    transform: translateY(-50%);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #444;
+    color: white;
+    position: absolute;
+}
+
+.hidden { display: none; }
+
+.final {
+    font-size: 2em;
+}
+
+/* Konfetti */
+.confetti {
+    position: fixed;
+    font-size: 25px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="heatwaves.mp3" type="audio/mp3">
+</audio>
+
+<div id="screen1" class="screen">
+    <h1>Diba… 💖</h1>
+    <h2>Ich wollte dir etwas Besonderes sagen 🥹</h2>
+    <button onclick="next()">Weiter</button>
+</div>
+
+<div id="screen2" class="screen hidden">
+    <h1>Seit du da bist… fühlt sich alles heller an ✨</h1>
+    <button onclick="next()">Weiter</button>
+</div>
+
+<div id="screen3" class="screen hidden">
+    <h1>Und ich will den 14. Februar mit niemand anderem verbringen…</h1>
+    <button onclick="next()">Weiter</button>
+</div>
+
+<div id="screen4" class="screen hidden">
+    <h1>Diba, willst du mein Valentinstagsdate sein? 💘</h1>
+    <button id="yesBtn" onclick="yes()">Ja natürlich 🥰</button>
+    <button id="noBtn">Nein 😢</button>
+</div>
+
+<div id="screen5" class="screen hidden final">
+    <h1>Du hast mich zum glücklichsten Menschen gemacht 💞</h1>
+    <h2>14.02 – Von 0 bis unendlich ✨</h2>
+    <h2>Ich hol dich ab, wunderschöne Diba 😌💖</h2>
+</div>
+
+<script>
+let current = 1;
+let size = 1;
+let noBtn = document.getElementById("noBtn");
+let music = document.getElementById("music");
+
+function next(){
+    document.getElementById("screen"+current).classList.add("hidden");
+    current++;
+    document.getElementById("screen"+current).classList.remove("hidden");
+
+    if(current === 4){
+        music.play();
+    }
+}
+
+function yes(){
+    document.getElementById("screen4").classList.add("hidden");
+    document.getElementById("screen5").classList.remove("hidden");
+    startConfetti();
+}
+
+function moveButton(){
+    size -= 0.08;
+    noBtn.style.transform = "scale("+size+")";
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(size < 0.4){
+        noBtn.style.display = "none";
+    }
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+
+function startConfetti(){
+    setInterval(()=>{
+        let c = document.createElement("div");
+        c.innerHTML = "💖";
+        c.classList.add("confetti");
+        c.style.left = Math.random()*100+"vw";
+        c.style.animationDuration = (Math.random()*3+2)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>{c.remove()},5000);
+    },200);
+}
+
+/* Hintergrundherzen */
+setInterval(()=>{
+    let h = document.createElement("div");
+    h.innerHTML = "💗";
+    h.classList.add("heart-bg");
+    h.style.left = Math.random()*100+"vw";
+    h.style.animationDuration = (Math.random()*10+5)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>{h.remove()},15000);
+},800);
+</script>
+
+</body>
+</html>
